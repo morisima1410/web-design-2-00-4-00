@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<style>
+    body {
+        margin: 0;
+        background: black;
+        overflow: hidden;
+    }
+
+    #flower {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+</style>
+</head>
+
+<body>
+
+<svg id="flower" width="600" height="600"
+     viewBox="0 0 600 600"></svg>
+
+<script>
+
+let flower = document.getElementById("flower");
+
+let colors = ["red", "pink", "purple", "blue"];
+
+for (let i = 0; i < 20; i++) {
+
+    let petal = document.createElementNS(
+        "http://www.w3.org/2000/svg", "path"
+    );
+
+    petal.setAttribute(
+        "d",
+        "M300 300 C220 240 240 130 300 110 C360 130 380 240 300 300"
+    );
+
+    petal.setAttribute("fill", "none");
+    petal.setAttribute("stroke", colors[i % 4]);
+    petal.setAttribute("stroke-width", 3);
+
+    petal.setAttribute(
+        "transform",
+        `rotate(${i * 18} 300 300)`
+    );
+
+    let length = petal.getTotalLength();
+
+    petal.style.strokeDasharray = length;
+    petal.style.strokeDashoffset = length;
+    petal.style.transition = "stroke-dashoffset 1s linear";
+
+    flower.appendChild(petal);
+
+    setTimeout(function() {
+        petal.style.strokeDashoffset = 0;
+    }, i * 1000);
+}
+
+// Flower center
+setTimeout(() => {
+
+    let center = document.createElementNS(
+        "http://www.w3.org/2000/svg", "circle"
+    );
+
+    center.setAttribute("cx", 300);
+    center.setAttribute("cy", 300);
+    center.setAttribute("r", 25);
+    center.setAttribute("fill", "yellow");
+
+    flower.appendChild(center);
+
+}, 12000);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<svg id="flower" width="600" height="600"
+     style="background:black">
+</svg>
+
+<script>
+
+let flower = document.getElementById("flower");
+
+let colors = ["red", "pink", "purple", "blue","sky blue","beige"];
+
+let i = 0;
+
+function drawCircle() {
+
+    if (i < 20) {
+
+        let circle = document.createElementNS(
+            "http://www.w3.org/2000/svg", "circle"
+        );
+
+        circle.setAttribute("cx", 300);
+        circle.setAttribute("cy", 200);
+        circle.setAttribute("r", 100);
+
+        circle.setAttribute("fill", "none");
+        circle.setAttribute("stroke", colors[i % 6]);
+        circle.setAttribute("stroke-width", 3);
+
+        circle.setAttribute(
+            "transform",
+            `rotate(${i * 30} 300 300)`
+        );
+
+        let length = 628;
+
+        circle.style.strokeDasharray = length;
+        circle.style.strokeDashoffset = length;
+
+        flower.appendChild(circle);
+
+        let animation = circle.animate(
+            [
+                { strokeDashoffset: length },
+                { strokeDashoffset: 0 }
+            ],
+            {
+                duration: 1000,
+                fill: "forwards"
+            }
+        );
+
+        animation.onfinish = function() {
+            i++;
+            drawCircle();
+        };
+    }
+}
+
+drawCircle();
+
+</script>
+
+</body>
+</html>
