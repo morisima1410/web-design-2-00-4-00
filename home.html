@@ -1,80 +1,42 @@
 <script>
-    // function student(name, age,city) {
-    //     console.log("student name:", name);
-    //     console.log("student age:", age);
-    //     console.log("city:",city)
+    // let obj = { 'A': 10, "B": 20, "C": 30 };
+    // console.log(Object.keys(obj));
+    // console.log(Object.values(obj));
+    // console.log(Object.entries(obj));
+    // Object.freeze(obj);
+    // obj.B=100;
+    // console.log("value of a:",obj.B);
+    // console.log(Object.isFrozen(obj));  
+
+
+    // let student = [["name", "sima"], ["age", 19], ["city", "surendnagar"]];
+    // console.log(Object.fromEntries(student));
+
+
+    // console.log(this);
+    // function test(){
+    //     console.log(this);
+
     // }
-
-    // student("raj", 20,"sure")
-    // // student("rahul", 21,"sure")
+    // test();
 
 
-    // function number(n1, n2) {
-    //     a = n1 + n2;
-    //     b = n1 - n2;
-    //     console.log("add:", a);
-    //     console.log("sub:", b);
-    // }
+    // const person = {
+    //     "name": "sima",
+    //     "age": 19,
+    //     greet: function () {
+    //         console.log("hello" + this.name);
+    //     }
+    // };
+    // person.greet();
 
-    // number(50, 30)
+    const person1 = {
+        name: "Raj",
+        greet: () => {
+            console.log("Hello " + this.name);
+        }
+    };
+    person1.greet();
 
-
-
-
-    // array in javascript
-
-
-    let student_name = ["sima", "hetvi", "khushi", "raj", "rahul"];
-
-    console.log("student name:", student_name[3]);
-    console.log(student_name[2])
-
-
-    let name = new Array("om", "devanshi", "dhaval")
-    console.log("name:", name[2])
-
-    student_name.push("om")
-    student_name.pop();
-    student_name.unshift("om")
-    student_name.shift()
-    console.log("student name:", student_name);
-
-    name.push("sima");
-    name.pop()
-    name.unshift("sima")
-    name.shift()
-    console.log("name (array):", name);
-
-    let result = student_name.concat(name)
-
-    console.log("result:", result)
-
-    console.log(result.join(" & "))
-
-    console.log(result.reverse());
-
-
-    console.log(result.sort())
-    let number = [10, 30, 20, 50, 40, 80]
-    console.log(number.sort())
-    console.log(number.slice(0, 5))
-    console.log(number.splice(0, 2))
-    console.log("index:", result.indexOf("khushi"))
-    console.log(number.includes(80))
-    console.log(number.map(num => num * num));
-
-    console.log(number.filter(num => num > 20));
-    console.log("reduce:", number.reduce((acc, val) => acc + val, 20));
-
-    student_name.forEach(student_name => console.log(student_name));
-
-    
-    number.forEach(number => console.log(number));
-
-    console.log(Array.from("banana"));
-    console.log([20,30,60].toString())
-
-    let num=[1,2,[2,3],[7,[5,6]]];
-    console.log(num.flat(3))
 
 </script>
